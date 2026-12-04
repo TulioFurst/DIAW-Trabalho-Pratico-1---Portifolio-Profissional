@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Code2, Drama, Users, Globe, ArrowRight, Sparkles, Eye } from 'lucide-react';
+import { Code2, Drama, Users, ArrowRight, Sparkles, Eye } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import PillarCard from '../components/PillarCard';
 
 export default function SobreMim() {
-  const { lang, setLang } = useLanguage();
+  const { lang } = useLanguage();
   const [curtainOpen, setCurtainOpen] = useState(false);
 
   const content = {
@@ -104,34 +104,6 @@ export default function SobreMim() {
       <section className="relative">
         <div className="absolute -top-10 -left-10 w-72 h-72 bg-pride-emerald/15 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute top-20 right-0 w-64 h-64 bg-pride-indigo/15 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="flex justify-end mb-6">
-          <div className="inline-flex items-center bg-stage-surface border border-stage-border rounded-full p-1">
-            <Globe className="w-4 h-4 text-gray-400 ml-2.5 mr-1.5" />
-            <button
-              type="button"
-              onClick={() => setLang('pt')}
-              className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
-                lang === 'pt'
-                  ? 'bg-pride-mint text-stage-bg shadow-sm'
-                  : 'text-gray-400 hover:text-white'
-              }`}
-            >
-              PT-BR
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang('en')}
-              className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
-                lang === 'en'
-                  ? 'bg-pride-mint text-stage-bg shadow-sm'
-                  : 'text-gray-400 hover:text-white'
-              }`}
-            >
-              EN-US
-            </button>
-          </div>
-        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-6">
