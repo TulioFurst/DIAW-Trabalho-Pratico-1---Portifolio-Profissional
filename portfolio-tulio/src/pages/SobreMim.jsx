@@ -18,6 +18,7 @@ export default function SobreMim() {
       bio3: 'Meu objetivo profissional é agregar à indústria de tecnologia promovendo diversidade, inclusão e um olhar mais humano no desenvolvimento de software e interfaces.',
       ctaProjects: 'Ver Linha do Tempo de Projetos',
       ctaContact: 'Entrar em Contato',
+      photoAlt: 'Foto de Túlio',
       curtainOpenLabel: 'Abrir Cortinas',
       curtainHint: 'Passe o mouse ou toque para abrir as cortinas',
       pillarsTitle: 'Minha Abordagem Multidisciplinar',
@@ -45,6 +46,11 @@ export default function SobreMim() {
         },
       ],
       skillsTitle: 'Tecnologias & Ferramentas',
+      skills: [
+        'React', 'Vite', 'JavaScript (ES6+)', 'Tailwind CSS',
+        'HTML5 & CSS3', 'Python', 'SQL / Banco de Dados', 'Git & GitHub',
+        'UI/UX & Acessibilidade', 'Produção Audiovisual',
+      ],
     },
     en: {
       badge: 'Open to new challenges and collaborations',
@@ -55,6 +61,7 @@ export default function SobreMim() {
       bio3: 'My career goal is to contribute to the tech industry by championing diversity, inclusion, and a more human-centered perspective in software and UI engineering.',
       ctaProjects: 'View Project Timeline',
       ctaContact: 'Get in Touch',
+      photoAlt: 'Photo of Túlio',
       curtainOpenLabel: 'Open Curtains',
       curtainHint: 'Hover or tap to open the curtains',
       pillarsTitle: 'My Multidisciplinary Approach',
@@ -82,16 +89,15 @@ export default function SobreMim() {
         },
       ],
       skillsTitle: 'Technologies & Tools',
+      skills: [
+        'React', 'Vite', 'JavaScript (ES6+)', 'Tailwind CSS',
+        'HTML5 & CSS3', 'Python', 'SQL / Databases', 'Git & GitHub',
+        'UI/UX & Accessibility', 'Audiovisual Production',
+      ],
     },
   };
 
   const t = content[lang];
-
-  const skills = [
-    'React', 'Vite', 'JavaScript (ES6+)', 'Tailwind CSS',
-    'HTML5 & CSS3', 'Python', 'SQL / Banco de Dados', 'Git & GitHub',
-    'UI/UX & Acessibilidade', 'Produção Audiovisual',
-  ];
 
   const curtainPleatsStyle = {
     backgroundColor: '#044E3E',
@@ -160,7 +166,7 @@ export default function SobreMim() {
 
               <img
                 src="/foto-tulio.jpeg"
-                alt="Foto de Túlio"
+                alt={t.photoAlt}
                 className={`w-full h-full object-cover transition-transform duration-700 ${
                   curtainOpen ? 'scale-100' : 'scale-110'
                 }`}
@@ -226,7 +232,7 @@ export default function SobreMim() {
           {t.skillsTitle}
         </h3>
         <div className="flex flex-wrap gap-2.5">
-          {skills.map((skill) => (
+          {t.skills.map((skill) => (
             <span
               key={skill}
               className="px-3.5 py-1.5 rounded-lg bg-stage-surface border border-stage-border text-sm text-gray-300 hover:border-pride-mint/50 hover:text-white transition-colors"

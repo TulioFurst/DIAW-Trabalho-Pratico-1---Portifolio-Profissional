@@ -1,36 +1,58 @@
-import { useState } from 'react';
-import { Filter } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import TimelineItem from '../components/TimelineItem';
+import TimelineItem from '../components/TimeLineItem';
 
 const PROJECTS = [
   {
     id: 'cinesearch',
     period: '2024/1 — TI2',
     title: 'CineSearch',
-    description:
-      'Plataforma web colaborativa para busca e descoberta de filmes, com organização de catálogo e interface voltada à experiência do usuário.',
-    techs: ['JavaScript', 'HTML5', 'CSS3', 'Git'],
+    description: {
+      pt: 'Plataforma web colaborativa para busca e descoberta de filmes, com organização de catálogo e interface voltada à experiência do usuário.',
+      en: 'Collaborative web platform for searching and discovering movies, featuring catalog organization and a user-focused interface.',
+    },
+    techs: {
+      pt: ['JavaScript', 'HTML5', 'CSS3', 'Git'],
+      en: ['JavaScript', 'HTML5', 'CSS3', 'Git'],
+    },
     githubUrl: 'https://github.com/TulioFurst',
     image: '/projects/print01.png',
   },
   {
     id: 'integrals',
-    period: '2024/2 — Cálculo II',
-    title: 'Calculadora de Integrais em Python',
-    description:
-      'Ferramenta desenvolvida para apoiar o estudo e a resolução de integrais matemáticas, unindo lógica computacional e apoio acadêmico.',
-    techs: ['Python', 'Matemática', 'Git'],
+    period: {
+      pt: '2024/2 — Cálculo II',
+      en: '2024/2 — Calculus II',
+    },
+    title: {
+      pt: 'Calculadora de Integrais em Python',
+      en: 'Python Integral Calculator',
+    },
+    description: {
+      pt: 'Ferramenta desenvolvida para apoiar o estudo e a resolução de integrais matemáticas, unindo lógica computacional e apoio acadêmico.',
+      en: 'Tool built to support studying and solving mathematical integrals, combining computational logic with academic assistance.',
+    },
+    techs: {
+      pt: ['Python', 'Matemática', 'Git'],
+      en: ['Python', 'Mathematics', 'Git'],
+    },
     githubUrl: 'https://github.com/TulioFurst',
     image: '/projects/print03.png',
   },
   {
     id: 'alvorecer-digital',
-    period: '2025/2 — Banco de Dados',
+    period: {
+      pt: '2025/2 — Banco de Dados',
+      en: '2025/2 — Databases',
+    },
     title: 'Alvorecer Digital',
-    description:
-      'Sistema estruturado com modelagem e persistência de dados para gestão de informações, aplicando conceitos de banco de dados relacional.',
-    techs: ['SQL', 'Banco de Dados', 'Git'],
+    description: {
+      pt: 'Sistema estruturado com modelagem e persistência de dados para gestão de informações, aplicando conceitos de banco de dados relacional.',
+      en: 'Structured system with data modeling and persistence for information management, applying relational database concepts.',
+    },
+    techs: {
+      pt: ['SQL', 'Banco de Dados', 'Git'],
+      en: ['SQL', 'Databases', 'Git'],
+    },
     githubUrl: 'https://github.com/TulioFurst',
     image: '/projects/print02.png',
   },
@@ -38,15 +60,6 @@ const PROJECTS = [
 
 export default function Projetos() {
   const { lang } = useLanguage();
-  const [selectedTech, setSelectedTech] = useState('Todos');
-
-  const allLabel = lang === 'pt' ? 'Todos' : 'All';
-  const techs = [allLabel, ...Array.from(new Set(PROJECTS.flatMap((p) => p.techs)))];
-
-  const filteredProjects =
-    selectedTech === allLabel
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.techs.includes(selectedTech));
 
   return (
     <div className="space-y-10">
@@ -61,35 +74,24 @@ export default function Projetos() {
         </p>
       </header>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 text-xs text-gray-400 mr-1">
-          <Filter className="w-3.5 h-3.5 text-pride-mint" />
-          {lang === 'pt' ? 'Filtrar:' : 'Filter:'}
-        </span>
-        {techs.map((tech) => (
-          <button
-            key={tech}
-            type="button"
-            onClick={() => setSelectedTech(tech)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all border ${
-              selectedTech === tech
-                ? 'bg-pride-mint text-stage-bg border-pride-mint'
-                : 'bg-stage-surface text-gray-300 border-stage-border hover:border-pride-mint/50'
-            }`}
-          >
-            {tech}
-          </button>
-        ))}
-      </div>
-
       <div className="space-y-8">
-        {filteredProjects.map((project, index) => (
-          <TimelineItem
-            key={project.id}
-            project={project}
-            isLast={index === filteredProjects.length - 1}
-          />
-        ))}
+        {PROJECTS.map((project, index) => {
+          const localizedProject = {
+            ...project,
+            period: typeof project.period === 'object' ? project.period[lang] : project.period,
+            title: typeof project.title === 'object' ? project.title[lang] : project.title,
+            description: project.description[lang],
+            techs: project.techs[lang],
+          };
+
+          return (
+            <TimelineItem
+              key={project.id}
+              project={localizedProject}
+              isLast={index === PROJECTS.length - 1}
+            />
+          );
+        })}
       </div>
     </div>
   );
